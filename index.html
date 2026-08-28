@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Calculator</title>
 
     <style>
@@ -11,42 +10,34 @@
 
         body {
             margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #141e30, #243b55);
             font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #b99adb, #ececec);
+            min-height: 100vh;
         }
 
         .calculator {
-            width: 92%;
-            max-width: 430px;
-            padding: 20px;
-            background: #1e1e1e;
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 22px;
+            background: rgba(255,255,255,0.15);
             border-radius: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .title {
-            color: white;
-            text-align: center;
-            margin-bottom: 15px;
-            font-size: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            backdrop-filter: blur(10px);
         }
 
         #display {
             width: 100%;
-            height: 80px;
-            border: none;
-            outline: none;
-            border-radius: 15px;
-            margin-bottom: 15px;
-            padding: 10px;
+            height: 70px;
+            font-size: 30px;
             text-align: right;
-            font-size: 34px;
-            background: #303030;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #111827;
             color: white;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.35);
         }
 
         .buttons {
@@ -56,33 +47,77 @@
         }
 
         button {
-            height: 70px;
+            height: 60px;
+            font-size: 22px;
             border: none;
-            border-radius: 15px;
-            font-size: 25px;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #ffffff, #dbeafe);
+            color: #111827;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.18);
             cursor: pointer;
-            background: #3a3a3a;
-            color: white;
         }
 
         button:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
         }
 
         .operator {
-            background: #ff9500;
+            background: linear-gradient(145deg, #ffb347, #ff7b00);
+            color: white;
         }
 
-        .clear {
-            background: #e74c3c;
+        .clear-btn {
+            background: linear-gradient(hwb(51 34% 0%));
+            color: white;
+        }
+
+        .delete-btn {
+            background: linear-gradient(145deg, #ff6d00, #e65100);
+            color: white;
         }
 
         .equal {
-            background: #27ae60;
+            background: linear-gradient(145deg, #00c853, #009624);
+            color: white;
+        }
+        .persent {
+          background: linear-gradient(orange); color: white
         }
 
-        .delete {
-            background: #8e44ad;
+        .history-btn {
+            width: 100%;
+            margin-top: 15px;
+            background: linear-gradient(145deg, #ff416c, #ff4b2b);
+            color: white;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        #history {
+            display: none;
+            margin-top: 15px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        #history h3 {
+            margin-top: 0;
+        }
+
+        .history-item {
+            padding: 10px 5px;
+            border-bottom: 1px solid #ddd;
+            font-size: 17px;
+            color: #ff0808;
+        }
+
+        .clear-history {
+            width: 100%;
+            margin-top: 10px;
+            background: linear-gradient(145deg, #64748b, #334155);
+            color: white;
+            font-size: 17px;
         }
     </style>
 </head>
@@ -91,35 +126,51 @@
 
 <div class="calculator">
 
-    <div class="title">My Calculator</div>
-
-    <input type="text" id="display" value="0" readonly>
+    <input type="text" id="display" readonly>
 
     <div class="buttons">
 
-        <button class="clear" onclick="clearDisplay()">AC</button>
-        <button class="delete" onclick="deleteLast()">⌫</button>
-        <button class="operator" onclick="press('%')">%</button>
-        <button class="operator" onclick="press('/')">÷</button>
+        <button class="clear-btn" onclick="clearDisplay()">C</button>
+        <button class="delete-btn" onclick="deleteLast()">⌫</button>
+        <button class="persent" onclick="addToDisplay('%')">%</button>
+        <button class="operator" onclick="addToDisplay('/')">÷</button>
 
-        <button onclick="press('7')">7</button>
-        <button onclick="press('8')">8</button>
-        <button onclick="press('9')">9</button>
-        <button class="operator" onclick="press('*')">×</button>
+        <button onclick="addToDisplay('7')">7</button>
+        <button onclick="addToDisplay('8')">8</button>
+        <button onclick="addToDisplay('9')">9</button>
+        <button class="operator" onclick="addToDisplay('*')">×</button>
 
-        <button onclick="press('4')">4</button>
-        <button onclick="press('5')">5</button>
-        <button onclick="press('6')">6</button>
-        <button class="operator" onclick="press('-')">−</button>
+        <button onclick="addToDisplay('4')">4</button>
+        <button onclick="addToDisplay('5')">5</button>
+        <button onclick="addToDisplay('6')">6</button>
+        <button class="operator" onclick="addToDisplay('-')">−</button>
 
-        <button onclick="press('1')">1</button>
-        <button onclick="press('2')">2</button>
-        <button onclick="press('3')">3</button>
-        <button class="operator" onclick="press('+')">+</button>
+        <button onclick="addToDisplay('1')">1</button>
+        <button onclick="addToDisplay('2')">2</button>
+        <button onclick="addToDisplay('3')">3</button>
+        <button class="operator" onclick="addToDisplay('+')">+</button>
 
-        <button onclick="press('0')">0</button>
-        <button onclick="press('.')">.</button>
+        <button onclick="addToDisplay('0')">0</button>
+        <button onclick="addToDisplay('.')">.</button>
         <button class="equal" onclick="calculate()">=</button>
+
+    </div>
+
+    <button class="history-btn" onclick="toggleHistory()">
+        📜 History
+    </button>
+
+    <div id="history">
+
+        <h3>Calculation History</h3>
+
+        <div id="historyList">
+            No history yet.
+        </div>
+
+        <button class="clear-history" onclick="clearHistory()">
+            Clear History
+        </button>
 
     </div>
 
@@ -129,42 +180,27 @@
 
     let display = document.getElementById("display");
 
-    function press(value) {
-
-        if (display.value === "0" && value !== ".") {
-            display.value = value;
-        } 
-        else {
-            display.value += value;
-        }
+    function addToDisplay(value) {
+        display.value += value;
     }
 
     function clearDisplay() {
-        display.value = "0";
+        display.value = "";
     }
 
     function deleteLast() {
-
-        if (display.value.length > 1) {
-            display.value = display.value.slice(0, -1);
-        } 
-        else {
-            display.value = "0";
-        }
+        display.value = display.value.slice(0, -1);
     }
 
     function calculate() {
 
+        let expression = display.value;
+
+        if (expression === "") {
+            return;
+        }
+
         try {
-
-            let expression = display.value;
-
-            if (expression.includes("%")) {
-                expression = expression.replace(
-                    /(\d+)%/g,
-                    "($1/100)"
-                );
-            }
 
             let result = Function(
                 '"use strict"; return (' + expression + ')'
@@ -172,12 +208,92 @@
 
             display.value = result;
 
-        } 
+            addHistory(expression, result);
+
+        }
         catch {
 
             display.value = "Error";
 
         }
+    }
+
+    function addHistory(expression, result) {
+
+        let history =
+            JSON.parse(localStorage.getItem("calculatorHistory")) || [];
+
+        history.unshift({
+            expression: expression,
+            result: result
+        });
+
+        localStorage.setItem(
+            "calculatorHistory",
+            JSON.stringify(history)
+        );
+
+        showHistory();
+
+    }
+
+    function showHistory() {
+
+        let history =
+            JSON.parse(localStorage.getItem("calculatorHistory")) || [];
+
+        let historyList =
+            document.getElementById("historyList");
+
+        if (history.length === 0) {
+
+            historyList.innerHTML = "No history yet.";
+
+            return;
+        }
+
+        historyList.innerHTML = "";
+
+        history.forEach(function(item) {
+
+            let div = document.createElement("div");
+
+            div.className = "history-item";
+
+            div.innerHTML =
+                item.expression + " = <b>" + item.result + "</b>";
+
+            historyList.appendChild(div);
+
+        });
+
+    }
+
+    function toggleHistory() {
+
+        let historyBox =
+            document.getElementById("history");
+
+        if (historyBox.style.display === "none" ||
+            historyBox.style.display === "") {
+
+            historyBox.style.display = "block";
+            showHistory();
+
+        } else {
+
+            historyBox.style.display = "none";
+
+        }
+
+    }
+
+    function clearHistory() {
+
+        localStorage.removeItem("calculatorHistory");
+
+        showHistory();
+
     }
 
 </script>
