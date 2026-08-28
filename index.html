@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            width: 330px;
+            padding: 20px;
+            background: #1e1e1e;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .title {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        #display {
+            width: 100%;
+            height: 75px;
+            border: none;
+            outline: none;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            text-align: right;
+            font-size: 32px;
+            background: #303030;
+            color: white;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 60px;
+            border: none;
+            border-radius: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            background: #3a3a3a;
+            color: white;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .operator {
+            background: #ff9500;
+        }
+
+        .clear {
+            background: #e74c3c;
+        }
+
+        .equal {
+            background: #27ae60;
+        }
+
+        .delete {
+            background: #8e44ad;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="title">My Calculator</div>
+
+    <input type="text" id="display" value="0" readonly>
+
+    <div class="buttons">
+
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button class="delete" onclick="deleteLast()">⌫</button>
+        <button class="operator" onclick="press('%')">%</button>
+        <button class="operator" onclick="press('/')">÷</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="operator" onclick="press('*')">×</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="operator" onclick="press('-')">−</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="operator" onclick="press('+')">+</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+    </div>
+
+</div>
+
+<script>
+
+    let display = document.getElementById("display");
+
+    function press(value) {
+
+        if (display.value === "0" && value !== ".") {
+            display.value = value;
+        } 
+        else {
+            display.value += value;
+        }
+    }
+
+    function clearDisplay() {
+        display.value = "0";
+    }
+
+    function deleteLast() {
+        if (display.value.length > 1) {
+            display.value = display.value.slice(0, -1);
+        } 
+        else {
+            display.value = "0";
+        }
+    }
+
+    function calculate() {
+
+        try {
+
+            let expression = display.value;
+
+            if (expression.includes("%")) {
+                expression = expression.replace(/(\d+)%/g, "($1/100)");
+            }
+
+            let result = Function(
+                '"use strict"; return (' + expression + ')'
+            )();
+
+            display.value = result;
+
+        } 
+        catch {
+            display.value = "Error";
+        }
+    }
+
+</script>
+
+</body>
+</html>
